@@ -25,3 +25,5 @@ Technical Stack:
 -Styling: CSS3
 
 -Logic: JavaScript (DOM manipulation and conditional logic)
+
+website: https://florax5663.github.io/rock-paper-scissor-game/
