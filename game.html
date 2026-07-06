@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rock Paper Scissors</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #f9f9f9;
+            color: #333;
+            margin-top: 50px;
+        }
+        
+        h1 {
+            color: #2c3e50;
+        }
+
+        #score-board {
+            font-size: 20px;
+            font-weight: bold;
+            margin: 20px 0;
+            padding: 15px;
+            background-color: #ecf0f1;
+            display: inline-block;
+            border-radius: 8px;
+            border: 1px solid #bdc3c7;
+        }
+
+        #round-result {
+            font-size: 22px;
+            margin: 20px 0;
+            min-height: 30px;
+        }
+
+        .controls button {
+            padding: 12px 24px;
+            font-size: 18px;
+            margin: 5px;
+            cursor: pointer;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            transition: background-color 0.2s;
+        }
+
+        .controls button:hover {
+            background-color: #2980b9;
+        }
+
+        .reset-btn {
+            margin-top: 30px;
+            padding: 10px 20px;
+            font-size: 16px;
+            background-color: #e74c3c;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .reset-btn:hover {
+            background-color: #c0392b;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Rock Paper Scissors</h1>
+    
+    <div id="score-board">
+        Player: <span id="player-score">0</span> | Computer: <span id="computer-score">0</span>
+    </div>
+
+    <div id="round-result">Choose your weapon to start!</div>
+
+    <div class="controls">
+        <button onclick="playRound('rock')">Rock</button>
+        <button onclick="playRound('paper')">Paper</button>
+        <button onclick="playRound('scissors')">Scissors</button>
+    </div>
+
+    <button class="reset-btn" onclick="resetGame()">Reset Game</button>
+
+    <script>
+        // Initialize scores
+        let playerScore = 0;
+        let computerScore = 0;
+
+        // Function to generate computer's random choice
+        function getComputerChoice() {
+            const choices = ['rock', 'paper', 'scissors'];
+            const randomIndex = Math.floor(Math.random() * choices.length);
+            return choices[randomIndex];
+        }
+
+        // Main game logic to compare choices and declare a winner
+        function playRound(playerChoice) {
+            const computerChoice = getComputerChoice();
+            let resultMessage = '';
+
+            if (playerChoice === computerChoice) {
+                resultMessage = `It's a tie! You both chose ${playerChoice}.`;
+            } else if (
+                (playerChoice === 'rock' && computerChoice === 'scissors') ||
+                (playerChoice === 'paper' && computerChoice === 'rock') ||
+                (playerChoice === 'scissors' && computerChoice === 'paper')
+            ) {
+                playerScore++;
+                resultMessage = `You win this round! ${playerChoice} beats ${computerChoice}.`;
+            } else {
+                computerScore++;
+                resultMessage = `Computer wins this round! ${computerChoice} beats ${playerChoice}.`;
+            }
+
+            // Update the UI with results and scores
+            document.getElementById('round-result').textContent = resultMessage;
+            document.getElementById('player-score').textContent = playerScore;
+            document.getElementById('computer-score').textContent = computerScore;
+        }
+
+        // Function to reset the game back to zero
+        function resetGame() {
+            playerScore = 0;
+            computerScore = 0;
+            
+            document.getElementById('round-result').textContent = 'Choose your weapon to start!';
+            document.getElementById('player-score').textContent = playerScore;
+            document.getElementById('computer-score').textContent = computerScore;
+        }
+    </script>
+</body>
+</html>
